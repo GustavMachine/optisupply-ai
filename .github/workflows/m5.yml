@@ -1,0 +1,37 @@
+name: M5 real-sales experiment
+on:
+  workflow_dispatch:
+    inputs:
+      accept_terms:
+        description: 'I have reviewed and accept the original M5 data terms'
+        required: true
+        type: boolean
+        default: false
+jobs:
+  experiment:
+    if: ${{ inputs.accept_terms }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python -m src.optisupply.download data/raw --accept-terms
+      - run: python -m src.optisupply.ingest data/raw data/m5.sqlite --audit data/audit.json
+      - run: python -m src.optisupply.forecast data/m5.sqlite data/forecast.json --horizon 28 --limit 30
+      - run: python -m src.optisupply.benchmark examples/benchmark-parameters.json data/benchmark.json --database data/m5.sqlite --limit 30
+      - run: python -m src.optisupply.bi data/benchmark.json data/bi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m5-private-experiment-results
+          path: |
+            data/audit.json
+            data/forecast.json
+            data/benchmark.json
+            data/bi/
+          retention-days: 7

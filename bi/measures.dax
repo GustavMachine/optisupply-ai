@@ -1,0 +1,14 @@
+// Create each measure separately in Power BI Desktop.
+Demand = SUM(Ledger[demand])
+Lost Units = SUM(Ledger[lost_sales])
+Fulfilled Units = [Demand] - [Lost Units]
+Fill Rate = DIVIDE([Fulfilled Units], [Demand])
+Purchase Cost = SUM(Ledger[purchase])
+Ordering Cost = SUM(Ledger[ordering])
+Holding Cost = SUM(Ledger[holding])
+Shortage Cost = SUM(Ledger[shortage])
+Operating Cost = [Purchase Cost] + [Ordering Cost] + [Holding Cost] + [Shortage Cost]
+Budget Used = [Purchase Cost] + [Ordering Cost]
+Average Daily Inventory = IF(HASONEVALUE(DimScenario[scenario]) && HASONEVALUE(DimPolicy[policy]), AVERAGEX(VALUES(DimDay[day]), CALCULATE(SUM(Ledger[inventory]))))
+Periodic Cost = CALCULATE([Operating Cost], REMOVEFILTERS(DimPolicy), DimPolicy[policy] = "periodic")
+Cost Reduction = IF(HASONEVALUE(DimScenario[scenario]) && HASONEVALUE(DimPolicy[policy]), DIVIDE([Periodic Cost] - [Operating Cost], [Periodic Cost]))

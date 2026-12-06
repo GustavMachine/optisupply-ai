@@ -1,0 +1,37 @@
+{
+  "status": "optimal",
+  "objective": 8.0,
+  "costs": {
+    "purchase": 4.0,
+    "ordering": 3.0,
+    "holding": 1.0,
+    "shortage": 0.0
+  },
+  "plans": [
+    {
+      "id": "A",
+      "days": [
+        {
+          "day": 1,
+          "demand": 2,
+          "order": 4,
+          "arrival": 4,
+          "inventory": 2,
+          "lost_sales": 0,
+          "order_placed": 1
+        },
+        {
+          "day": 2,
+          "demand": 2,
+          "order": 0,
+          "arrival": 0,
+          "inventory": 0,
+          "lost_sales": 0,
+          "order_placed": 0
+        }
+      ]
+    }
+  ],
+  "mip_gap": 0.0,
+  "data_status": "hypothetical operating scenario"
+}

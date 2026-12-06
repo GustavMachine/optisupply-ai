@@ -1,0 +1,7 @@
+{
+  "data_status": "artificial test scenario, not Walmart data",
+  "budget": 100,
+  "capacity": 100,
+  "fill_rate": 1,
+  "items": [{"id":"A","demand":[2,2],"lead_time":0,"min_order":1,"initial_inventory":0,"unit_cost":1,"order_cost":3,"holding_cost":0.5,"shortage_cost":20,"volume":1}]
+}

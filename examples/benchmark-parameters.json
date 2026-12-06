@@ -1,0 +1,16 @@
+{
+  "defaults": {
+    "initial_inventory": 4,
+    "lead_time": 1,
+    "min_order": 2,
+    "unit_cost": 2,
+    "order_cost": 5,
+    "holding_cost": 0.15,
+    "shortage_cost": 9,
+    "volume": 1
+  },
+  "budget": 2000,
+  "capacity": 500,
+  "review": 7,
+  "horizon": 14
+}
