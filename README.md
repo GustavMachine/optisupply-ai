@@ -7,11 +7,12 @@ Decision support for multi-item inventory replenishment using observed Walmart M
 | --- | --- |
 | [Historical benchmark dashboard](https://gustavmachine.github.io/optisupply-ai/) | Explore the published replay by policy, item and tested budget. |
 | [OptiSupply F08 Excel workbook](bi/OptiSupply_F08.xlsx) | Start on **Overview** for cost and service KPIs. Use **Budget sensitivity** for the three tested budget levels, **Pivot tables** for policy costs and lost units by item–store, and **Baseline ledger** for daily detail. The workbook can be opened offline. |
-| [Benchmark JSON](bi/benchmark.json) | Source snapshot for the workbook. It is the exact JSON embedded in the published dashboard and includes baseline ledger detail and aggregate budget cases. |
+| [OptiSupply F08 Power BI report](bi/OptiSupply_F08.pbix) | Download the file and open it in Power BI Desktop. Start on the benchmark overview, then use **Daily operations** to filter by policy, item–store and replay day, or **Budget sensitivity** to filter by policy and budget factor. |
+| [Benchmark JSON](bi/benchmark.json) | Source snapshot for the workbook and Power BI report. It is the exact JSON embedded in the published dashboard and includes baseline ledger detail and aggregate budget cases. |
 
 The benchmark replays 28 days for 30 M5 item–store series. Historical sales are used as a demand proxy. Costs use hypothetical operating assumptions. Inventory, fill rates, lost units and savings are simulated outcomes. The 75%, 100% and 125% budget cases come from the previously published run. The files above require no M5 download, database build or new optimization.
 
-The native Power BI Desktop report (.pbix) is pending. The [F06 BI assembly notes](bi/README.md) document the earlier demonstration.
+The Power BI report includes the benchmark snapshot in its Power Query model and opens with data already loaded. **Home → Refresh** reimports that same snapshot. This works offline and requires no external files or credentials. The report was refreshed and reopened in Power BI Desktop. Its measures were reconciled to all four baseline policies and twelve budget cases, and its filters and chart interactions were checked.
 
 ## Reproduce
 Python 3.12 recommended. `python -m pip install -r requirements.txt` then `python -m pytest -q`.
