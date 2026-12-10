@@ -1,4 +1,22 @@
-# OptiSupply AI
+# Optimización de inventarios y abastecimiento
+
+Quise explorar cómo una empresa puede equilibrar el costo de mantener inventario con la disponibilidad de productos. Utilicé ventas históricas del conjunto Walmart M5 como aproximación de la demanda y comparé políticas de reposición.
+
+**[Ver demostración interactiva](https://gustavmachine.github.io/optisupply-ai/)** · [English / original technical documentation](README.en.md)
+
+## Resultados y alcance
+
+La evaluación publicada compara 30 series producto-tienda durante 28 días y tres niveles de presupuesto. Los costos, faltantes y ahorros son simulados; no representan resultados de Walmart.
+
+## Herramientas utilizadas
+
+Python, SQLite, Excel, Power BI, optimización matemática.
+
+## Documentación técnica
+
+A continuación se conserva la documentación original, con sus instrucciones, resultados y limitaciones.
+
+## OptiSupply AI
 Decision support for multi-item inventory replenishment using observed Walmart M5 sales and explicitly hypothetical operating parameters. Not a Walmart deployment or an estimate of its realized savings.
 
 ## F08 benchmark deliverables
